@@ -38,7 +38,7 @@ export default function Register() {
     const res = await dispatch(register(form));
 
     if (register.fulfilled.match(res)) {
-      navigate("/pets", { replace: true });
+      navigate("/login", { replace: true });
     }
   };
 
