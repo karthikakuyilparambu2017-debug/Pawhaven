@@ -1,17 +1,9 @@
-
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { clearError, login } from "../features/authSlice";
 import Field from "../components/Field";
 import GoogleButton from "../components/GoogleButton";
-
-const HOME = {
-  ADMIN: "/admin/dashboard",
-  STAFF: "/staff/care-logs",
-  VETERINARIAN: "/vet/health-logs",
-  PET_OWNER: "/owner/dashboard",
-};
 
 export default function Login() {
   const [form, setForm] = useState({
@@ -45,9 +37,13 @@ export default function Login() {
     if (login.fulfilled.match(res)) {
       const role = res.payload?.role;
 
-      navigate(from || HOME[role] || "/bookings", {
+      // Admin goes to the dashboard.
+      // Pet owner, staff and vet go to the home page.
+      const home = role === "ADMIN" ? "/admin/dashboard" : "/";
+
+      navigate(from || home, {
         replace: true,
-    });
+      });
     }
   };
 
